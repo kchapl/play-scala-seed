@@ -1,0 +1,38 @@
+@(form: play.api.data.Form[String])(implicit request: play.api.mvc.RequestHeader, messages: play.api.i18n.Messages)
+
+@main("Add Word") {
+<div class="container">
+    <h1>Add Words to Cache</h1>
+
+    <div class="row" style="display: flex; gap: 20px;">
+        <div class="col-md-4" style="flex: 1;">
+            <h2>Verbs</h2>
+            @helper.form(action = routes.WordController.saveVerb()) {
+            @helper.CSRF.formField
+            @helper.inputText(form("word"), Symbol("_label") -> "Verb", Symbol("class") -> "form-control")
+            <button type="submit" class="btn btn-primary">Add Verb</button>
+            }
+        </div>
+        <div class="col-md-4" style="flex: 1;">
+            <h2>Nouns</h2>
+            @helper.form(action = routes.WordController.saveNoun()) {
+            @helper.CSRF.formField
+            @helper.inputText(form("word"), Symbol("_label") -> "Noun", Symbol("class") -> "form-control")
+            <button type="submit" class="btn btn-primary">Add Noun</button>
+            }
+        </div>
+        <div class="col-md-4" style="flex: 1;">
+            <h2>Adjectives</h2>
+            @helper.form(action = routes.WordController.saveAdjective()) {
+            @helper.CSRF.formField
+            @helper.inputText(form("word"), Symbol("_label") -> "Adjective", Symbol("class") -> "form-control")
+            <button type="submit" class="btn btn-primary">Add Adjective</button>
+            }
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="@routes.WordController.listWords()" class="btn btn-link">View Cached Words</a>
+    </div>
+</div>
+}

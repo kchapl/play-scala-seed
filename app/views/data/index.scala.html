@@ -1,0 +1,28 @@
+@(dataItems: Seq[models.AggregatedData])
+
+@main("Aggregated Data") {
+<div style="padding: 20px; font-family: sans-serif;">
+    <h1 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">Aggregated Data</h1>
+    <p>Data fetched from 3 separate APIs and aggregated.</p>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr style="background-color: #f8f9fa; text-align: left;">
+                <th style="padding: 12px; border-bottom: 1px solid #ddd;">ID</th>
+                <th style="padding: 12px; border-bottom: 1px solid #ddd;">Name (API 1)</th>
+                <th style="padding: 12px; border-bottom: 1px solid #ddd;">Login Count (API 2)</th>
+                <th style="padding: 12px; border-bottom: 1px solid #ddd;">Friends Count (API 3)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(item <- dataItems) { <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px;">@item.id</td>
+                <td style="padding: 12px;">@item.name.getOrElse("-")</td>
+                <td style="padding: 12px;">@item.loginCount.map(_.toString).getOrElse("-")</td>
+                <td style="padding: 12px;">@item.friendsCount.map(_.toString).getOrElse("-")</td>
+                </tr>
+                }
+        </tbody>
+    </table>
+</div>
+}

@@ -1,0 +1,20 @@
+@(words: Seq[String])(implicit request: play.api.mvc.RequestHeader)
+
+@main("Word List") {
+<div class="container">
+    <h1>Cached Words</h1>
+
+    @if(words.isEmpty) {
+    <p class="info">No words in cache.</p>
+    } else {
+    <ul>
+        @for(word <- words) { <li>@word</li>
+            }
+    </ul>
+    }
+
+    <div style="text-align: center;">
+        <a href="@routes.WordController.addWord()">Add another word</a>
+    </div>
+</div>
+}

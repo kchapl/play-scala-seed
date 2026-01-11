@@ -1,0 +1,18 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# https://www.playframework.com/documentation/latest/ScalaRouting
+# ~~~~
+
+# An example controller showing a sample home page
+GET     /                           controllers.HomeController.index()
+
+# Map static resources from the /public folder to the /assets URL path
+GET     /assets/*file               controllers.Assets.versioned(path="/public", file: Asset)
+
+GET     /words/add                  controllers.WordController.addWord()
+POST    /words/verb                 controllers.WordController.saveVerb()
+POST    /words/noun                 controllers.WordController.saveNoun()
+POST    /words/adjective            controllers.WordController.saveAdjective()
+GET     /words/list                 controllers.WordController.listWords()
+
+GET     /data                       controllers.DataController.index()
